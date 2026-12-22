@@ -35,7 +35,7 @@
     <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-[1100px] mx-auto px-4 sm:px-6">
             <!-- Top row: brand + add URL -->
-            <div class="flex items-center gap-4 py-3">
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3 py-3">
                 <a href="https://lab.kudithipudi.org/" class="flex items-center gap-3 shrink-0">
                     <span class="inline-flex items-center justify-center h-9 w-9 rounded-lg bg-indigo-600 text-white text-sm font-bold">B</span>
                     <span class="flex flex-col leading-tight">
@@ -43,7 +43,7 @@
                         <span class="text-xs text-slate-500">Save, tag &amp; search your links</span>
                     </span>
                 </a>
-                <form @submit.prevent="addBookmark()" class="flex-1 flex gap-2 max-w-3xl">
+                <form @submit.prevent="addBookmark()" class="order-last sm:order-none basis-full sm:basis-0 sm:flex-1 flex gap-2 max-w-3xl">
                     <div class="relative flex-1">
                         <input type="text" x-model="newUrl" required name="url" autocomplete="url"
                             aria-label="URL to save"
@@ -56,7 +56,7 @@
                         class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium shadow-sm hover:bg-indigo-500 disabled:opacity-60 transition flex items-center gap-2 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2">
                         <svg x-show="adding" class="animate-spin w-4 h-4" aria-hidden="true" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
                         <svg x-show="!adding" class="w-4 h-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                        <span class="hidden sm:inline" x-text="adding ? 'Saving…' : 'Save'"></span>
+                        <span x-text="adding ? 'Saving…' : 'Save'"></span>
                     </button>
                 </form>
                 <button type="button" @click="openLinkCheck()"
@@ -131,7 +131,7 @@
                     :class="!activeTag && !healthFilter ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'text-slate-600 hover:bg-slate-100'"
                     class="w-full text-left px-3 py-1.5 rounded-lg text-sm mb-0.5 transition flex items-center justify-between">
                     <span>All bookmarks</span>
-                    <span class="text-xs tabular-nums" :class="!activeTag && !healthFilter ? 'text-indigo-500' : 'text-slate-500'" x-text="totalBookmarks || ''"></span>
+                    <span class="text-xs tabular-nums" :class="!activeTag && !healthFilter ? 'text-indigo-700' : 'text-slate-600'" x-text="totalBookmarks || ''"></span>
                 </button>
                 <!-- Link health: populated by the bulk checker -->
                 <div x-show="linkHealth.checked > 0" x-cloak class="mt-1 space-y-0.5">
@@ -160,7 +160,7 @@
                             :class="activeTag === t.tag ? 'bg-indigo-50 text-indigo-700 font-semibold' : 'text-slate-600 hover:bg-slate-100'"
                             class="w-full text-left px-3 py-1.5 rounded-lg text-sm flex justify-between items-center transition">
                             <span x-text="t.tag"></span>
-                            <span class="text-xs tabular-nums" :class="activeTag === t.tag ? 'text-indigo-500' : 'text-slate-500'" x-text="t.count"></span>
+                            <span class="text-xs tabular-nums" :class="activeTag === t.tag ? 'text-indigo-700' : 'text-slate-600'" x-text="t.count"></span>
                         </button>
                     </template>
                 </div>
@@ -267,7 +267,7 @@
                     </div>
                     <!-- Title + favicon -->
                     <div class="flex items-start gap-2.5 mb-2">
-                        <img :src="bm.favicon ? '{{ prefix }}' + bm.favicon : 'https://www.google.com/s2/favicons?domain=' + new URL(bm.url).hostname + '&sz=32'"
+                        <img alt="" :src="bm.favicon ? '{{ prefix }}' + bm.favicon : 'https://www.google.com/s2/favicons?domain=' + new URL(bm.url).hostname + '&sz=32'"
                             width="20" height="20"
                             class="w-5 h-5 mt-0.5 rounded-sm shrink-0 object-contain" @error="$el.style.display='none'">
                         <div class="min-w-0 flex-1">
@@ -305,7 +305,7 @@
                     <div class="flex flex-wrap gap-1 mb-3" x-show="bm.tags">
                         <template x-for="tag in bm.tags.split(',').filter(t => t.trim())" :key="tag">
                             <button @click="activeTag = tag.trim(); loadBookmarks(true)"
-                                class="px-2 py-0.5 bg-slate-100 text-slate-500 rounded-full text-xs hover:bg-indigo-50 hover:text-indigo-700 transition font-medium"
+                                class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full text-xs hover:bg-indigo-50 hover:text-indigo-700 transition font-medium"
                                 x-text="tag.trim()"></button>
                         </template>
                     </div>
